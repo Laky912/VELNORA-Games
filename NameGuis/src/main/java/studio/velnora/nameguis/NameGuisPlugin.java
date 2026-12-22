@@ -30,7 +30,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
@@ -461,7 +460,7 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
             aliasTeam.setSuffix(suffix);
             aliasTeam.addEntry(disguise.nick);
 
-            state = new ScoreboardAliasState(aliasTeamName, hiddenTeamName, oldTeamName);
+            state = new ScoreboardAliasState(aliasTeamName, hiddenTeamName, oldTeamName, disguise.nick);
             states.put(board, state);
         } else {
             Team aliasTeam = board.getTeam(state.aliasTeamName);
@@ -567,11 +566,11 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
         private final Map<String, Integer> copiedScores = new LinkedHashMap<>();
 
         private ScoreboardAliasState(String aliasTeamName, String hiddenTeamName,
-                                     String previousTeamName) {
+                                     String previousTeamName, String disguiseName) {
             this.aliasTeamName = aliasTeamName;
             this.hiddenTeamName = hiddenTeamName;
             this.previousTeamName = previousTeamName;
-            this.disguiseName = ""; // Replaced by the current active disguise during restoration.
+            this.disguiseName = disguiseName;
         }
     }
 
