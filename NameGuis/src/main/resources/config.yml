@@ -1,0 +1,53 @@
+settings:
+  update-interval-ticks: 10
+  playtime-save-interval-seconds: 60
+  prevent-online-nick-collision: true
+
+nametag:
+  default-rank: "<gray>Jugador</gray>"
+  first-line: "<gradient:#8A2BE2:#00D9FF>{rank}</gradient> <white>{name}</white>"
+  second-line: "<red>❤ {health}/{max_health}</red> <dark_gray>•</dark_gray> <aqua>⌚ {playtime}</aqua>"
+  height: 2.35
+  view-range: 1.0
+  shadow: true
+  see-through: true
+
+disguise:
+  random-names:
+    - Pepito
+    - Steve
+    - Alex
+    - Carlos
+    - Pedro
+    - Juan
+    - Herobrine
+    - Player
+    - Invitado
+    - MineroPro
+  # Estos rangos son solo visuales y no conceden permisos.
+  fake-ranks:
+    - "<gray>Jugador</gray>"
+    - "<gold>VIP</gold>"
+    - "<aqua>Media</aqua>"
+    - "<green>Helper</green>"
+    - "<blue>Moderador</blue>"
+    - "<light_purple>Streamer</light_purple>"
+  menu-title: "<gradient:#6A5CFF:#00D9FF><bold>IDENTIDAD ENCUBIERTA</bold></gradient>"
+
+messages:
+  prefix: "<gradient:#8A2BE2:#00D9FF>✦ NameGuis</gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<red>No tienes permiso para hacer eso.</red>"
+  disguise-enabled: "<green>Identidad encubierta activada: <white>{name}</white><green>.</green>"
+  disguise-disabled: "<green>Has restaurado tu identidad original.</green>"
+  nick-prompt: "<aqua>Escribe tu nuevo nick en el chat. Usa de 3 a 16 caracteres (letras, numeros y _).</aqua>"
+  invalid-nick: "<red>Nick no valido. Usa de 3 a 16 caracteres: A-Z, 0-9 y _.</red>"
+  nick-collision: "<red>Ese nick coincide con un jugador conectado. Elige otro.</red>"
+  rank-selected: "<green>Rango visual actualizado.</green>"
+  rank-permission: "<red>No tienes permiso para cambiar el rango visual.</red>"
+  not-player: "<red>Este comando solo puede usarlo un jugador.</red>"
+  usage-names: "<gray>Uso: /names rank <jugador> <rango...> | /names reset <jugador> | /names reload | /names reveal <jugador></gray>"
+  rank-set: "<green>Rango de <white>{player}</white> actualizado.</green>"
+  rank-reset: "<green>Rango de <white>{player}</white> restablecido.</green>"
+  reload: "<green>Configuracion recargada.</green>"
+  reveal: "<yellow>Identidad real de <white>{player}</white>: <aqua>{real}</aqua> <dark_gray>|</dark_gray> <gray>Disfraz: {fake}</gray>"
+  player-not-found: "<red>Jugador no encontrado.</red>"
