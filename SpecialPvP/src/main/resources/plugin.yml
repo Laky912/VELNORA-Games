@@ -1,0 +1,15 @@
+name: SpecialPvP
+version: 1.0.0
+main: studio.velnora.specialpvp.SpecialPvPPlugin
+api-version: '1.21'
+author: VELNORA Studios
+description: Anuncios automaticos RGB para servidores Bukkit 1.21.4.
+commands:
+  broadcast:
+    description: Administra los anuncios automaticos.
+    usage: /broadcast <reload|test|toggle>
+    aliases: [bc, autobroadcast]
+permissions:
+  specialpvp.admin:
+    description: Permite administrar los anuncios automaticos.
+    default: op
