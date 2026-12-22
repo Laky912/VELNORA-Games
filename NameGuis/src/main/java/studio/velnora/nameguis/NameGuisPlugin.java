@@ -147,8 +147,7 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
             sessionStart.putIfAbsent(joined.getUniqueId(), System.currentTimeMillis());
             for (Player target : Bukkit.getOnlinePlayers()) {
                 ensureNameplate(target);
-                hideVanillaName(target, joined);
-                hideVanillaName(target, target);
+                for (Player viewer : Bukkit.getOnlinePlayers()) hideVanillaName(target, viewer);
             }
             applyTabName(joined);
         }, 5L);
