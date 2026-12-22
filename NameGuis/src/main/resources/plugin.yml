@@ -1,10 +1,10 @@
 name: NameGuis
-version: 1.1.0
+version: 1.2.0
 main: studio.velnora.nameguis.NameGuisPlugin
 api-version: '1.21'
 author: VELNORA Studios
 softdepend: [LuckPerms]
-description: Staff disguise with realistic nicknames, LuckPerms ranks, nametag, tab and scoreboard.
+description: Staff disguise with smooth nametag tracking, LuckPerms rank selection, tab and scoreboard sync.
 commands:
   nick:
     description: Abre el menu de identidad encubierta.
