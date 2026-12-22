@@ -113,6 +113,11 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
                 Disguise disguise = disguises.get(target.getUniqueId());
                 if (disguise == null) continue;
                 updateNameplate(target);
+                TextDisplay display = nameplates.get(target.getUniqueId());
+                if (display != null && display.isValid()) {
+                    if (joined.canSee(target)) joined.showEntity(this, display);
+                    else joined.hideEntity(this, display);
+                }
                 applyScoreboardAlias(target, joined.getScoreboard());
             }
         }, 5L);
@@ -162,7 +167,8 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        if (!(event.getView().getTopInventory().getHolder() instanceof NickMenuHolder)) return;
+        Object holder = event.getView().getTopInventory().getHolder();
+        if (!(holder instanceof NickMenuHolder) && !(holder instanceof RankMenuHolder)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player)) return;
         if (event.getClickedInventory() != event.getView().getTopInventory()) return;
@@ -209,7 +215,8 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
 
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (event.getView().getTopInventory().getHolder() instanceof NickMenuHolder) {
+        Object holder = event.getView().getTopInventory().getHolder();
+        if (holder instanceof NickMenuHolder || holder instanceof RankMenuHolder) {
             event.setCancelled(true);
         }
     }
@@ -496,40 +503,6 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
         } else {
             // One-tick positioning keeps the label directly above the player's current hitbox.
             display.teleport(location);
-        }
-    }
-
-        Disguise disguise = disguises.get(player.getUniqueId());
-        if (disguise == null) {
-            removeNameplate(player.getUniqueId());
-            return;
-        }
-
-        TextDisplay display = nameplates.get(player.getUniqueId());
-        if (display == null || !display.isValid() || display.getWorld() != player.getWorld()) {
-            if (display != null && display.isValid()) display.remove();
-            display = player.getWorld().spawn(
-                    player.getLocation().add(0, getConfig().getDouble("nametag.height", 2.35), 0),
-                    TextDisplay.class, entity -> {
-                        entity.setPersistent(false);
-                        entity.setInvulnerable(true);
-                        entity.setGravity(false);
-                        entity.setSilent(true);
-                        entity.setBillboard(Display.Billboard.CENTER);
-                        entity.setDefaultBackground(false);
-                        entity.setSeeThrough(getConfig().getBoolean("nametag.see-through", true));
-                        entity.setShadowed(getConfig().getBoolean("nametag.shadow", true));
-                        entity.setLineWidth(240);
-                        entity.setViewRange((float) getConfig().getDouble("nametag.view-range", 1.0));
-                    });
-            nameplates.put(player.getUniqueId(), display);
-        }
-
-        display.teleport(player.getLocation().add(0, getConfig().getDouble("nametag.height", 2.35), 0));
-        display.text(identityComponent(player, disguise.nick));
-        for (Player viewer : Bukkit.getOnlinePlayers()) {
-            if (viewer.canSee(player)) viewer.showEntity(this, display);
-            else viewer.hideEntity(this, display);
         }
     }
 
