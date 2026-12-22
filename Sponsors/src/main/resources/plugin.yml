@@ -1,0 +1,15 @@
+name: Sponsors
+version: 1.2.0
+main: studio.velnora.sponsors.SponsorsPlugin
+api-version: '1.21'
+author: VELNORA Studios
+description: RGB announcements and sponsor menu for Bukkit 1.21.4.
+commands:
+  sponsor:
+    description: Abre el menu de anuncios y patrocinadores.
+    usage: /sponsor [reload|toggle]
+    aliases: [sponsors]
+permissions:
+  sponsors.admin:
+    description: Permite enviar anuncios y administrar Sponsors.
+    default: op
