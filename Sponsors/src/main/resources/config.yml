@@ -1,0 +1,15 @@
+settings:
+  enabled: true
+  interval-seconds: 60
+  mode: RANDOM # RANDOM o SEQUENTIAL
+
+messages:
+  - |-
+                                  <gradient:#44D7FF:#6A5CFF><bold>SOPORTE</bold></gradient>
+      <gray>¿Necesitas ayuda? Utiliza</gray> <gradient:#44D7FF:#6A5CFF>/helpop</gradient> <gray>para contactar con nuestro equipo. Te atenderemos lo antes posible.</gray>
+  - |-
+                                  <gradient:#F6D365:#FDA085><bold>TIENDA</bold></gradient>
+      <gray>Descubre nuestros rangos, beneficios y artículos exclusivos para mejorar tu experiencia:</gray> <gradient:#F857A6:#FF5858>mythoria.store</gradient>
+  - |-
+                                  <gradient:#8E2DE2:#4A00E0><bold>CONSEJO</bold></gradient>
+      <gray>La preparación marca la diferencia. Revisa tu armadura, lleva comida suficiente y mantente alerta antes de cada combate.</gray>
