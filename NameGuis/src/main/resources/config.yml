@@ -1,11 +1,11 @@
 settings:
-  update-interval-ticks: 10
+  sync-interval-ticks: 2
   prevent-online-nick-collision: true
   # Actualiza la entrada del jugador en todos los scoreboards Bukkit visibles.
   scoreboard-sync: true
 
 nametag:
-  height: 2.35
+  offset: 0.12
   view-range: 1.0
   shadow: true
   see-through: true
