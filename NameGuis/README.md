@@ -1,33 +1,33 @@
-# NameGuis 1.0.0
+# NameGuis 1.1.0
 
-Plugin para Paper 1.21.4 / Java 21.
+Plugin de identidad encubierta para Paper 1.21.4 / Java 21. Requiere LuckPerms para mostrar rangos.
 
 ## Funciones
-- Nametag flotante con rango, nombre, tiempo jugado y vida actual/maxima.
-- Tiempo acumulado guardado en plugins/NameGuis/data.yml.
-- GUI /nick con perfiles aleatorios, nick personalizado y seleccion de rango visual.
-- El modo encubierto actualiza nametag, tab y nombre mostrado en el chat.
-- Restauracion de identidad original.
-- Los rangos falsos son solo visuales: no conceden permisos.
-- Comandos administrativos para definir o restablecer el rango real.
-- Permisos asignables a los grupos Staff y Media.
+- El jugador mantiene su identidad real internamente, pero el disfraz sustituye su nombre visible.
+- Nick falso sobre la cabeza, en TAB y en las entradas de scoreboard Bukkit.
+- El rango visible se obtiene del prefijo de LuckPerms; ya no hay rangos falsos configurables.
+- Menu /nick con una lista amplia de nombres aleatorios creibles, nick personalizado y restauracion.
+- El nametag informativo de vida y tiempo fue eliminado.
+- El nombre vanilla se oculta durante el disfraz y vuelve al restaurarlo.
+- Los nicks duplicados entre jugadores conectados y entradas ya usadas en scoreboards se rechazan.
+- El chat muestra el nick disfrazado mientras el modo esta activo.
 
 ## Comandos
-- /nick — abrir menu de identidad encubierta.
-- /names rank <jugador> <rango...> — establecer rango real.
-- /names reset <jugador> — restablecer rango real.
-- /names reload — recargar configuracion.
-- /names reveal <jugador> — consultar identidad real (requiere nameguis.reveal).
+- /nick — abrir el menu de identidad encubierta.
+- /disguise y /identidad — alias de /nick.
 
 ## Permisos
-- nameguis.use
-- nameguis.disguise
-- nameguis.disguise.rank
-- nameguis.admin
-- nameguis.reveal
+- nameguis.use — abrir el menu.
+- nameguis.disguise — activar/cambiar/restaurar disfraz.
+- nameguis.admin — reservado para futuras opciones administrativas.
+
+Ambos permisos principales son OP por defecto. Con LuckPerms, asigna los nodos a tus grupos Staff y Media.
 
 ## Instalacion
-Compila con Java 21: mvn -f NameGuis/pom.xml clean package.
-Copia NameGuis/target/NameGuis-1.0.0.jar en la carpeta plugins/.
+1. Asegura que LuckPerms este instalado.
+2. Copia NameGuis-1.1.0.jar a plugins/.
+3. Reinicia el servidor.
+4. Asigna nameguis.use y nameguis.disguise a los grupos autorizados.
 
-La skin del jugador no cambia en esta version; el disfraz cambia nametag, tab y chat.
+## Scoreboards
+El plugin reemplaza la entrada exacta del nombre del jugador por el nick disfrazado en los scoreboards Bukkit, copiando sus puntuaciones y conservando la pertenencia al equipo anterior. Un plugin de scoreboard que reconstruya continuamente su sidebar desde placeholders propios puede volver a escribir la entrada original; en ese caso se necesita una integración específica con ese plugin.
