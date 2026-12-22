@@ -529,7 +529,11 @@ public final class NameGuisPlugin extends JavaPlugin implements Listener, Comman
         Disguise disguise = disguises.get(player.getUniqueId());
         if (disguise != null && disguise.rankGroup != null && luckPerms != null) {
             Group group = luckPerms.getGroupManager().getGroup(disguise.rankGroup);
-            if (group != null) return groupPrefix(group);
+            if (group != null) {
+                Component prefix = groupPrefix(group);
+                if (!PlainTextComponentSerializer.plainText().serialize(prefix).isBlank()) return prefix;
+                return Component.text("[" + group.getName().toUpperCase(Locale.ROOT) + "]");
+            }
         }
         return luckPermsPrefix(player);
     }
