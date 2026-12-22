@@ -237,7 +237,7 @@ public final class SpecialPvPPlugin extends JavaPlugin implements Listener, Comm
                 player.closeInventory();
                 player.sendMessage(colorize("<gradient:#F6D365:#FDA085><bold>MENSAJE PERSONALIZADO</bold></gradient>"));
                 player.sendMessage(colorize("<gray>Escribe el mensaje que quieres enviar. Se admite RGB con</gray> <aqua><gradient:#44D7FF:#6A5CFF>etiquetas gradient</gradient></aqua><gray>.</gray>"));
-                player.sendMessage(colorize("<dark_gray>Escribe "cancelar" para abortar.</dark_gray>"));
+                player.sendMessage(colorize("<dark_gray>Escribe \"cancelar\" para abortar.</dark_gray>"));
             }
             case "info" -> player.sendMessage(colorize("<gray>Usa <aqua>/sponsor reload</aqua> para recargar la configuración o <aqua>/sponsor toggle</aqua> para pausar los anuncios automáticos.</gray>"));
             case "close" -> player.closeInventory();
