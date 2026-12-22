@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>studio.velnora</groupId>
   <artifactId>nameguis</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <name>NameGuis</name>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
@@ -28,7 +28,7 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>NameGuis-1.1.0</finalName>
+    <finalName>NameGuis-1.2.0</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
