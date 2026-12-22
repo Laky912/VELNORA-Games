@@ -1,0 +1,30 @@
+name: NameGuis
+version: 1.0.0
+main: studio.velnora.nameguis.NameGuisPlugin
+api-version: '1.21'
+author: VELNORA Studios
+description: RGB nametags with rank, playtime, health and staff disguise GUI.
+commands:
+  nick:
+    description: Abre el menu de identidad encubierta.
+    usage: /nick
+    aliases: [disguise, identidad]
+  names:
+    description: Administra rangos y nametags.
+    usage: /names <rank|reset|reload|reveal>
+permissions:
+  nameguis.use:
+    description: Permite abrir el menu /nick.
+    default: op
+  nameguis.disguise:
+    description: Permite cambiar la identidad visual.
+    default: op
+  nameguis.disguise.rank:
+    description: Permite seleccionar un rango falso.
+    default: op
+  nameguis.admin:
+    description: Permite administrar rangos reales.
+    default: op
+  nameguis.reveal:
+    description: Permite consultar la identidad real de un usuario disfrazado.
+    default: op
