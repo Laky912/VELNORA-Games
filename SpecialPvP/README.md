@@ -1,18 +1,24 @@
-# SpecialPvP — AutoBroadcast 1.0.0
+# SpecialPvP — AutoSponsor 1.1.0
 
-Módulo inicial de anuncios automáticos para Bukkit/Spigot/Paper 1.21.4 (Java 21).
+Plugin para Bukkit/Spigot/Paper 1.21.4 (Java 21).
 
-## Incluye
-- Tres anuncios RGB: soporte mediante /helpop, tienda mythoria.store y un consejo PvP.
-- Degradados RGB mediante códigos hexadecimales compatibles con Minecraft 1.16+.
-- Intervalo configurable (por defecto, 60 segundos).
-- Modo RANDOM o SEQUENTIAL; RANDOM evita repetir el mensaje anterior.
-- Comandos /broadcast reload, /broadcast test y /broadcast toggle.
-- Permiso specialpvp.admin (por defecto, operadores).
-- Sin dependencias externas en tiempo de ejecución.
+## Sistema AutoSponsor
+- /sponsor abre un menú GUI.
+- Selecciona cualquiera de los mensajes de config.yml para anunciarlo inmediatamente.
+- El botón Mensaje personalizado permite escribir un anuncio en el chat.
+- Los mensajes personalizados aceptan gradientes RGB, por ejemplo:
+  <gradient:#44D7FF:#6A5CFF>¡Hola comunidad!</gradient>
+- Escribe "cancelar" para cancelar el envío personalizado.
+- Los anuncios automáticos siguen enviándose según el intervalo configurado.
+
+## Comandos
+- /sponsor — abre el menú.
+- /sponsor reload — recarga config.yml y el programador automático.
+- /sponsor toggle — activa o pausa los anuncios automáticos.
+
+## Permisos
+- specialpvp.admin — abrir el menú, enviar mensajes y administrar el sistema (por defecto, OP).
 
 ## Instalación
-Copia SpecialPvP-1.0.0.jar a plugins/, inicia el servidor y edita plugins/SpecialPvP/config.yml.
-Ejecuta /broadcast reload para aplicar los cambios.
-
-Compilación: mvn package (Java 21 y acceso al repositorio Maven de Spigot).
+Compilar con Java 21: mvn -f SpecialPvP/pom.xml clean package
+JAR: SpecialPvP/target/SpecialPvP-1.0.0.jar
